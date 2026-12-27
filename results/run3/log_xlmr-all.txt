@@ -1,0 +1,106 @@
+device: cuda
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2643.13it/s]
+[transformers] [1mXLMRobertaModel LOAD REPORT[0m from: xlm-roberta-base
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.dense.bias        | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  seed 1 epoch 1: dev macro-F1 0.0
+  seed 1 epoch 2: dev macro-F1 20.9
+  seed 1 epoch 3: dev macro-F1 45.3
+  seed 1 epoch 4: dev macro-F1 54.3
+  seed 1 epoch 5: dev macro-F1 65.6
+  seed 1 epoch 6: dev macro-F1 76.2
+  seed 1 epoch 7: dev macro-F1 79.5
+  seed 1 epoch 8: dev macro-F1 80.1
+  seed 1 epoch 9: dev macro-F1 80.9
+  seed 1 epoch 10: dev macro-F1 81.9
+  seed 1 epoch 11: dev macro-F1 85.6
+  seed 1 epoch 12: dev macro-F1 84.2
+  seed 1 epoch 13: dev macro-F1 82.7
+  seed 1 epoch 14: dev macro-F1 84.1
+  seed 1 epoch 15: dev macro-F1 87.1
+  seed 1 epoch 16: dev macro-F1 86.1
+  seed 1 epoch 17: dev macro-F1 88.0
+  seed 1 epoch 18: dev macro-F1 90.6
+  seed 1 epoch 19: dev macro-F1 90.4
+  seed 1 epoch 20: dev macro-F1 90.4
+seed 1 test: {'all': 83.8, 'en': 82.8, 'hinglish': 78.5, 'ta_en': 82.4, 'te_en': 75.3}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2806.04it/s]
+[transformers] [1mXLMRobertaModel LOAD REPORT[0m from: xlm-roberta-base
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.dense.bias        | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  seed 2 epoch 1: dev macro-F1 3.6
+  seed 2 epoch 2: dev macro-F1 18.5
+  seed 2 epoch 3: dev macro-F1 36.2
+  seed 2 epoch 4: dev macro-F1 41.8
+  seed 2 epoch 5: dev macro-F1 52.9
+  seed 2 epoch 6: dev macro-F1 64.7
+  seed 2 epoch 7: dev macro-F1 72.0
+  seed 2 epoch 8: dev macro-F1 68.5
+  seed 2 epoch 9: dev macro-F1 76.0
+  seed 2 epoch 10: dev macro-F1 73.5
+  seed 2 epoch 11: dev macro-F1 78.4
+  seed 2 epoch 12: dev macro-F1 79.1
+  seed 2 epoch 13: dev macro-F1 85.9
+  seed 2 epoch 14: dev macro-F1 83.9
+  seed 2 epoch 15: dev macro-F1 84.8
+  seed 2 epoch 16: dev macro-F1 83.4
+  seed 2 epoch 17: dev macro-F1 83.8
+  seed 2 epoch 18: dev macro-F1 84.6
+  seed 2 epoch 19: dev macro-F1 84.3
+  seed 2 epoch 20: dev macro-F1 84.2
+seed 2 test: {'all': 84.7, 'en': 84.4, 'hinglish': 79.7, 'ta_en': 80.0, 'te_en': 79.2}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2761.35it/s]
+[transformers] [1mXLMRobertaModel LOAD REPORT[0m from: xlm-roberta-base
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.dense.bias        | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  seed 3 epoch 1: dev macro-F1 6.4
+  seed 3 epoch 2: dev macro-F1 24.2
+  seed 3 epoch 3: dev macro-F1 27.2
+  seed 3 epoch 4: dev macro-F1 43.5
+  seed 3 epoch 5: dev macro-F1 52.9
+  seed 3 epoch 6: dev macro-F1 66.5
+  seed 3 epoch 7: dev macro-F1 69.0
+  seed 3 epoch 8: dev macro-F1 71.2
+  seed 3 epoch 9: dev macro-F1 70.5
+  seed 3 epoch 10: dev macro-F1 71.9
+  seed 3 epoch 11: dev macro-F1 83.5
+  seed 3 epoch 12: dev macro-F1 81.3
+  seed 3 epoch 13: dev macro-F1 81.0
+  seed 3 epoch 14: dev macro-F1 86.0
+  seed 3 epoch 15: dev macro-F1 84.9
+  seed 3 epoch 16: dev macro-F1 86.6
+  seed 3 epoch 17: dev macro-F1 86.7
+  seed 3 epoch 18: dev macro-F1 86.6
+  seed 3 epoch 19: dev macro-F1 85.9
+  seed 3 epoch 20: dev macro-F1 86.7
+seed 3 test: {'all': 86.3, 'en': 85.1, 'hinglish': 80.5, 'ta_en': 85.6, 'te_en': 83.8}
+  saved seed 1 (dev macro-F1 90.6) to /kaggle/working/sta/results/model_xlmr-all
+all       macro-F1 84.9 ± 1.0 | scam-F1 93.7 | phrase-F1 73.2
+en        macro-F1 84.1 ± 0.9 | scam-F1 92.8 | phrase-F1 69.3
+hinglish  macro-F1 79.6 ± 0.9 | scam-F1 93.8 | phrase-F1 74.6
+ta_en     macro-F1 82.7 ± 2.3 | scam-F1 90.7 | phrase-F1 72.8
+te_en     macro-F1 79.5 ± 3.5 | scam-F1 98.9 | phrase-F1 79.1

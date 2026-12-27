@@ -1,0 +1,65 @@
+<View>
+  <Style>
+    .msg { font-size: 18px; line-height: 2; border: 1px solid #c9ced6; border-radius: 6px; padding: 12px 16px; margin: 8px 0 16px; white-space: pre-wrap; }
+    .ant-form-item-label, h4 { margin-top: 10px; }
+  </Style>
+
+  <Header value="1. Tactics: click a tactic (or press its key), then drag over the words that prove it. None present? Skip to step 2." size="5"/>
+  <Labels name="tactic" toName="text" showInline="true">
+    <Label value="URGENCY" background="#d97706" hotkey="1"/>
+    <Label value="AUTHORITY" background="#2563eb" hotkey="2"/>
+    <Label value="REWARD" background="#16a34a" hotkey="3"/>
+    <Label value="THREAT" background="#dc2626" hotkey="4"/>
+    <Label value="CRED_REQUEST" background="#9333ea" hotkey="5"/>
+    <Label value="PAYMENT_REQUEST" background="#db2777" hotkey="6"/>
+    <Label value="LINK_OR_APP" background="#0891b2" hotkey="7"/>
+    <Label value="TOO_GOOD_OFFER" background="#65a30d" hotkey="8"/>
+    <Label value="SECRECY" background="#4b5563" hotkey="9"/>
+    <Label value="EMOTIONAL" background="#ea580c" hotkey="0"/>
+  </Labels>
+  <View className="msg">
+    <Text name="text" value="$text" granularity="word"/>
+  </View>
+
+  <Header value="2. Verdict" size="5"/>
+  <Choices name="verdict" toName="text" choice="single-radio" showInline="true" required="true" requiredMessage="Choose a verdict">
+    <Choice value="scam"/>
+    <Choice value="promotional"/>
+    <Choice value="benign"/>
+    <Choice value="unsure"/>
+  </Choices>
+
+  <Header value="3. Confidence" size="5"/>
+  <Choices name="confidence" toName="text" choice="single-radio" showInline="true" required="true" requiredMessage="Choose your confidence">
+    <Choice value="high"/>
+    <Choice value="medium"/>
+    <Choice value="low"/>
+  </Choices>
+
+  <Header value="4. Language and script (already filled in; change only if wrong)" size="5"/>
+  <Choices name="language" toName="text" choice="single-radio" showInline="true" required="true" requiredMessage="Choose a language">
+    <Choice value="en"/>
+    <Choice value="hinglish"/>
+    <Choice value="ta_en"/>
+    <Choice value="te_en"/>
+    <Choice value="hi"/>
+    <Choice value="other"/>
+  </Choices>
+  <Choices name="script" toName="text" choice="single-radio" showInline="true" required="true" requiredMessage="Choose a script">
+    <Choice value="latin"/>
+    <Choice value="devanagari"/>
+    <Choice value="tamil"/>
+    <Choice value="telugu"/>
+    <Choice value="mixed"/>
+  </Choices>
+
+  <Header value="5. Flags and note (optional)" size="5"/>
+  <Choices name="flags" toName="text" choice="multiple" showInline="true">
+    <Choice value="truncated"/>
+    <Choice value="not a message"/>
+    <Choice value="personal data"/>
+    <Choice value="duplicate"/>
+    <Choice value="guideline gap"/>
+  </Choices>
+  <TextArea name="note" toName="text" placeholder="Anything hard or unclear? One line." rows="1" maxSubmissions="1" editable="true"/>
+</View>

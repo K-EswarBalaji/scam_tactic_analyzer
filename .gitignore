@@ -1,0 +1,29 @@
+data/raw/
+data/interim/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+annotation/.venv/
+annotation/ls_data/
+annotation/pilot/
+annotation/exports/
+annotation/train/
+annotation/friend/
+kaggle/sta_bundle.zip
+.env
+# trained models and downloaded result zips are too big for git (0.5-1 GB each)
+model_*/
+results/*.zip
+# quote messages whose source gave no licence to share them
+annotation/ai_labels/
+annotation/pilot_exclude.txt
+results/llm_raw/
+pred_*.jsonl
+# private interview practice
+Scam_Tactic_Analyzer_Interview_Guide.pdf
+docs/build_interview_pdf.py
+docs/interview_part2.py
+# project guide PDF, kept on the laptop
+docs/Project_Guide.pdf
+docs/build_project_guide.py
