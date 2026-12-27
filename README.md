@@ -1,5 +1,24 @@
 # Scam Tactic Analyzer for Code-Mixed Messages
 
+Scam messages in India often mix languages, such as Hindi or Tamil written in English letters. Most spam filters
+only say "spam" or "not spam". This project also shows **how** the message is trying to trick you.
+
+Paste a message or upload a screenshot, and the website shows:
+
+- A verdict: **Likely a scam**, **Be careful** or **Looks safe** ("Cannot tell" when the message is too short to judge)
+- Which of 10 manipulation tactics it uses, such as urgency, fake authority, threats, or asking for an OTP or payment
+- The exact words that give each tactic away
+- A warning for fake bank links, and advice on what to do next
+
+**Example:** "Your SBI account will be blocked today. Share your OTP."
+"SBI" is fake authority, "will be blocked" is a threat, "today" is urgency, and "Share your OTP" asks for private details.
+
+![The demo page](docs/demo_screenshot.png)
+
+The answer is advice and can be wrong. If you have lost money to a scam in India, call the cyber fraud helpline **1930**.
+
+## About the project
+
 Multi-label detection and explanation of manipulation tactics (urgency, fake authority, reward bait,
 threats, credential/payment requests …) in English and code-mixed Indian scam messages
 (Hinglish, Tamil-English and Telugu-English).
@@ -14,8 +33,6 @@ It then runs offline. A zip made before 26 December 2026 has no `config` in `inf
 
 The trained model, the messages and their labels are not in this repository: the model is too big, and some
 sources do not allow their text to be shared. The test labels were drafted by an AI and then checked by the author.
-
-![The demo page](docs/demo_screenshot.png)
 
 ## Setup
 
