@@ -17,22 +17,73 @@ Paste a message or upload a screenshot, and the website shows:
 
 The answer is advice and can be wrong. If you have lost money to a scam in India, call the cyber fraud helpline **1930**.
 
-## About the project
+## Why this project
 
-Multi-label detection and explanation of manipulation tactics (urgency, fake authority, reward bait,
-threats, credential/payment requests …) in English and code-mixed Indian scam messages
-(Hinglish, Tamil-English and Telugu-English).
+- **Mixed languages are hard for filters.** People write "Aapka account block ho jayega" or "OTP share pannunga" in English letters. Many tools are built mainly for plain English.
+- **"Spam" is not a useful answer.** If people see *which trick* is used, they can spot the next scam on their own.
+- **Real alerts look like scams.** A true bank message also says "OTP" and "account". A useful tool must not shout "scam" at every one of them.
 
-**Result on 200 checked test messages** (XLM-R trained on all four languages, mean of 3 seeds):
-tactic F1 84.9, scam F1 93.7, evidence-phrase F1 73.2, false alarms on genuine messages 5.2 %.
-Gemini 2.5 Flash without examples: 73.4 / 83.9 / 64.9 / 35.7 %. All systems, per-language scores and the
-error analysis are in [results/results.md](results/results.md).
+## The ten tactics
 
-The demo needs the trained model in `results/model_xlmr-all/` (unzip `model_xlmr-all.zip` from the Kaggle run there).
-It then runs offline. A zip made before 26 December 2026 has no `config` in `info.json`; the demo still works with it, but downloads the base XLM-R once.
+| Tactic | What it does | Example words |
+|---|---|---|
+| Urgency | Pushes you to act fast | "abhi", "udane", "within 24 hours" |
+| Fake authority | Claims to be a bank or office | "SBI", "RBI", "CBI" |
+| Reward | Says you won something | "25 lakh lottery" |
+| Threat | Warns that you will lose out | "account will be blocked" |
+| Asks for details | Wants your OTP, PIN or KYC | "share the OTP" |
+| Asks for money | Wants you to pay or transfer | "5000 processing fee" |
+| Link, call or app | Wants a click, call or install | "click here", "install this app" |
+| Too-good offer | Promises far too much | "earn 5000 daily from home" |
+| Secrecy | Tells you to keep it to yourself | "kisi ko mat batana" (Hindi: do not tell anyone) |
+| Emotional pressure | Plays on love or worry | "Amma, nenu hospital lo unna" (Telugu: Mom, I am in hospital) |
 
-The trained model, the messages and their labels are not in this repository: the model is too big, and some
-sources do not allow their text to be shared. The test labels were drafted by an AI and then checked by the author.
+One tactic alone does not make a message a scam. A real bank alert can contain one too, so the scam score is a separate answer.
+
+## How it works
+
+1. **Clean the text.** Scammers write `0TP` or `b l o c k e d`, or hide invisible characters inside words. The program undoes this first.
+2. **Read it with the model.** XLM-RoBERTa is a language model that already knows about 100 languages. It was trained further on 1,446 labelled messages. It gives two kinds of answers:
+   - for the whole message: which tactics are present, and how likely it is a scam
+   - for each word: which tactic that word belongs to, which makes the coloured highlights
+3. **Check the links with fixed rules.** For example, `sbi-kyc-update.in` uses the bank's name but is not the bank's website. The program never opens a link.
+4. **Show the result.** A score of 90% or more is "Likely a scam", 50 to 90% is "Be careful", and below 50% is "Looks safe". A strong link warning raises "Looks safe" to "Be careful".
+
+Long messages are read in overlapping parts, so a scam hidden after a friendly opening can still be found.
+
+## Results
+
+Tested on 200 messages that were not used in training: 80 Hinglish, 70 English, 25 Tamil-English and 25 Telugu-English.
+Scores are out of 100.
+
+| System | Naming the right tactics (F1) | Spotting scams (F1) | Genuine messages wrongly called scam |
+|---|---|---|---|
+| **This model (XLM-RoBERTa, mean of 3 training runs)** | **84.9** | **93.7** | **5.2%** |
+| Gemini 2.5 Flash, given no examples | 73.4 | 83.9 | 35.7% |
+| TF-IDF, a simple word-counting model | 75.3 | 90.6 | 7.1% |
+| Plain spam filter (scam or not only) | 35.7 | 80.8 | 39.3% |
+
+**F1** is one number that drops both when the system misses something and when it raises a false alarm. 100 is perfect.
+For marking the exact evidence words, this model scores 73.2 and Gemini 64.9.
+
+- **Changed messages:** with typos, capital letters, emoji, SMS short forms or short links added, the tactic score drops by 1.1 points at most.
+- **More detail:** scores for each language, false alarms and an analysis of the mistakes are in [results/results.md](results/results.md).
+
+## Limits
+
+- Most of the Tamil-English and Telugu-English messages were written by AI, because no free set of real ones was found. There are only 25 of each in the test set, so those scores are uncertain.
+- The labels were drafted by an AI. One person checked all the test labels and part of the training labels. There was no second checker.
+- Long messages are harder: in a separate check, 10 of 100 long genuine messages were called scams, and 13 of 50 real long scams were missed.
+- Messages in Hindi, Tamil or Telugu script are not reliable. The model was tested on English letters.
+- It reads only the message. It does not know who sent it, and it does not handle voice calls.
+
+## What is not in this repository
+
+- **The trained model**, because it is too big for GitHub (556 MB). The demo needs it in `results/model_xlmr-all/` and tells you if it is missing. With it, the demo runs offline.
+- **The messages and their labels**, because some sources do not allow their text to be shared.
+
+So you can read all the code and results here, but to run the demo you first need to train the model on your own labelled messages.
+Step 7 in the Pipeline table shows how.
 
 ## Setup
 
